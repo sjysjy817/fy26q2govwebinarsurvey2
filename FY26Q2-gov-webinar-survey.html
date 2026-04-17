@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FY26 Q2 Adobe 공공 웨비나 설문 분석 보고서</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Noto Sans KR', sans-serif; background: #f8f9fa; color: #1a1a2e; line-height: 1.7; }
+.report { max-width: 960px; margin: 0 auto; background: #fff; }
+
+/* Header */
+.header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 60px 48px 48px; position: relative; overflow: hidden; }
+.header::after { content: ''; position: absolute; top: -50%; right: -20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(233,69,96,0.15) 0%, transparent 70%); }
+.header .label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #e94560; font-weight: 700; margin-bottom: 12px; }
+.header h1 { font-size: 28px; font-weight: 900; line-height: 1.3; margin-bottom: 8px; }
+.header .subtitle { font-size: 14px; color: rgba(255,255,255,0.6); font-weight: 300; }
+.header .meta { display: flex; gap: 24px; margin-top: 24px; font-size: 12px; color: rgba(255,255,255,0.5); }
+.header .meta span { display: flex; align-items: center; gap: 6px; }
+
+/* Section */
+.section { padding: 40px 48px; border-bottom: 1px solid #eee; }
+.section:last-child { border-bottom: none; }
+.section-num { font-size: 11px; letter-spacing: 2px; color: #e94560; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+.section h2 { font-size: 22px; font-weight: 900; margin-bottom: 24px; color: #1a1a2e; }
+.section h3 { font-size: 16px; font-weight: 700; margin: 28px 0 14px; color: #16213e; padding-left: 12px; border-left: 3px solid #e94560; }
+
+/* Cards */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0; }
+.stat-card { background: #f8f9fa; border-radius: 12px; padding: 20px; text-align: center; }
+.stat-card .number { font-size: 32px; font-weight: 900; color: #0f3460; }
+.stat-card .label { font-size: 11px; color: #666; margin-top: 4px; font-weight: 500; }
+.stat-card.accent { background: linear-gradient(135deg, #e94560, #c23152); color: #fff; }
+.stat-card.accent .number { color: #fff; }
+.stat-card.accent .label { color: rgba(255,255,255,0.8); }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; }
+th { background: #1a1a2e; color: #fff; padding: 10px 14px; text-align: left; font-weight: 500; font-size: 12px; }
+td { padding: 10px 14px; border-bottom: 1px solid #eee; }
+tr:hover { background: #f8f9fa; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+.tag-red { background: #fde8ec; color: #c23152; }
+.tag-yellow { background: #fff8e1; color: #f57c00; }
+.tag-green { background: #e8f5e9; color: #2e7d32; }
+.tag-blue { background: #e3f2fd; color: #1565c0; }
+.tag-gray { background: #f5f5f5; color: #666; }
+
+/* Bar chart */
+.bar-row { display: flex; align-items: center; margin: 8px 0; }
+.bar-label { width: 200px; font-size: 13px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 24px; background: #f0f0f0; border-radius: 4px; overflow: hidden; margin: 0 12px; }
+.bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; color: #fff; font-weight: 500; transition: width 0.6s ease; }
+.bar-fill.c1 { background: linear-gradient(90deg, #e94560, #c23152); }
+.bar-fill.c2 { background: linear-gradient(90deg, #0f3460, #16213e); }
+.bar-fill.c3 { background: linear-gradient(90deg, #f57c00, #e65100); }
+.bar-fill.c4 { background: linear-gradient(90deg, #2e7d32, #1b5e20); }
+.bar-value { font-size: 13px; font-weight: 700; width: 50px; text-align: right; flex-shrink: 0; }
+
+/* Pipeline */
+.pipeline-card { border: 1px solid #eee; border-radius: 12px; padding: 20px; margin: 12px 0; position: relative; }
+.pipeline-card.hot { border-left: 4px solid #e94560; }
+.pipeline-card.warm { border-left: 4px solid #f57c00; }
+.pipeline-card.upsell { border-left: 4px solid #2e7d32; }
+.pipeline-card .org { font-weight: 700; font-size: 15px; }
+.pipeline-card .detail { font-size: 12px; color: #666; margin-top: 6px; line-height: 1.5; }
+.pipeline-card .action { font-size: 12px; color: #0f3460; font-weight: 500; margin-top: 8px; background: #e3f2fd; padding: 6px 10px; border-radius: 6px; display: inline-block; }
+
+/* Insight box */
+.insight-box { background: linear-gradient(135deg, #fef9f0, #fff5e6); border: 1px solid #ffe0b2; border-radius: 12px; padding: 24px; margin: 20px 0; }
+.insight-box .title { font-size: 14px; font-weight: 700; color: #e65100; margin-bottom: 10px; }
+.insight-box p { font-size: 13px; color: #4a4a4a; margin: 6px 0; }
+
+/* Match table */
+.match-exact { color: #2e7d32; font-weight: 700; }
+.match-similar { color: #f57c00; font-weight: 500; }
+.match-new { color: #e94560; font-weight: 700; }
+
+/* Footer */
+.footer { background: #1a1a2e; color: rgba(255,255,255,0.5); padding: 24px 48px; font-size: 11px; text-align: center; }
+
+/* Print */
+@media print {
+  .report { max-width: 100%; }
+  .section { page-break-inside: avoid; }
+  .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="report">
+
+<div class="header">
+  <div class="label">Confidential Report</div>
+  <h1>FY26 Q2 Adobe 공공기관 웨비나<br>설문 분석 및 Pipeline 보고서</h1>
+  <div class="subtitle">설문 Raw Data × 기존 고객 구매 내역 Cross 분석</div>
+  <div class="meta">
+    <span>📅 웨비나 일자: 2026.04.16</span>
+    <span>👥 총 응답자: 53명</span>
+    <span>🏢 소속 기관: 48개</span>
+    <span>📊 기존 고객 DB: 1,483개 기관</span>
+  </div>
+</div>
+
+<!-- Section 1: Executive Summary -->
+<div class="section">
+  <div class="section-num">Section 01</div>
+  <h2>Executive Summary</h2>
+  
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="number">98.1%</div>
+      <div class="label">만족도 (매우만족+만족)</div>
+    </div>
+    <div class="stat-card accent">
+      <div class="number">24</div>
+      <div class="label">신규 리드 기관 수</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">10</div>
+      <div class="label">기존고객 업셀 기회</div>
+    </div>
+    <div class="stat-card">
+      <div class="number">8</div>
+      <div class="label">Hot Lead 기관 수</div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="title">💡 핵심 요약</div>
+    <p>• 53명 응답자 중 <strong>28명(53%)이 기존 Adobe 고객</strong>, <strong>25명(47%)이 신규 리드</strong>로 확인</p>
+    <p>• 기존 고객 중 <strong>10명이 추가 도입/업셀 기회</strong> (견적 상담, 도입 검토 중)</p>
+    <p>• 신규 리드 중 <strong>8개 기관이 Hot Lead</strong> (도입 검토 또는 견적/상담 희망)</p>
+    <p>• <strong>Adobe Firefly</strong>가 관심 제품 1위(62%)이나, 실제 사용 경험은 39.6%에 불과 → 체험 기회 제공 필요</p>
+    <p>• 주요 경쟁 AI: <strong>Google Gemini(66%), ChatGPT(64%)</strong> — Adobe 차별화 포인트 강조 필요</p>
+  </div>
+</div>
+
+<!-- Section 2: 설문 분석 -->
+<div class="section">
+  <div class="section-num">Section 02</div>
+  <h2>설문 Data 분석 요약</h2>
+
+  <h3>웨비나 만족도</h3>
+  <div class="bar-row">
+    <div class="bar-label">매우 만족</div>
+    <div class="bar-track"><div class="bar-fill c1" style="width:73.6%">73.6%</div></div>
+    <div class="bar-value">39명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">만족</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:24.5%">24.5%</div></div>
+    <div class="bar-value">13명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">보통</div>
+    <div class="bar-track"><div class="bar-fill c3" style="width:1.9%"></div></div>
+    <div class="bar-value">1명</div>
+  </div>
+
+  <h3>관심 Adobe 제품 (복수 선택)</h3>
+  <div class="bar-row">
+    <div class="bar-label">Adobe Firefly</div>
+    <div class="bar-track"><div class="bar-fill c1" style="width:62%">62%</div></div>
+    <div class="bar-value">33명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Creative Cloud Pro 모든 앱</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:34%">34%</div></div>
+    <div class="bar-value">18명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Photoshop</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:26%">26%</div></div>
+    <div class="bar-value">14명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Acrobat Studio</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:19%">19%</div></div>
+    <div class="bar-value">10명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Premiere Pro</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:19%">19%</div></div>
+    <div class="bar-value">10명</div>
+  </div>
+
+  <h3>Adobe Firefly 사용 경험</h3>
+  <div class="bar-row">
+    <div class="bar-label">사용 경험 없음</div>
+    <div class="bar-track"><div class="bar-fill c3" style="width:60.4%">60.4%</div></div>
+    <div class="bar-value">32명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">사용 경험 있음</div>
+    <div class="bar-track"><div class="bar-fill c4" style="width:39.6%">39.6%</div></div>
+    <div class="bar-value">21명</div>
+  </div>
+
+  <h3>현재 사용 중인 AI 솔루션</h3>
+  <div class="bar-row">
+    <div class="bar-label">Google Gemini/Veo</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:66%">66%</div></div>
+    <div class="bar-value">35명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">ChatGPT</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:64%">64%</div></div>
+    <div class="bar-value">34명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Adobe Firefly</div>
+    <div class="bar-track"><div class="bar-fill c1" style="width:19%">19%</div></div>
+    <div class="bar-value">10명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Midjourney / DALL·E</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:11%">11%</div></div>
+    <div class="bar-value">6명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">Canva Magic Studio</div>
+    <div class="bar-track"><div class="bar-fill c2" style="width:11%">11%</div></div>
+    <div class="bar-value">6명</div>
+  </div>
+
+  <h3>AI 도입 현황 (전체)</h3>
+  <div class="bar-row">
+    <div class="bar-label">정보 탐색 단계</div>
+    <div class="bar-track"><div class="bar-fill c3" style="width:47%">47%</div></div>
+    <div class="bar-value">25명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">이미 도입하여 활용 중</div>
+    <div class="bar-track"><div class="bar-fill c4" style="width:26%">26%</div></div>
+    <div class="bar-value">14명</div>
+  </div>
+  <div class="bar-row">
+    <div class="bar-label">도입 검토 중 (구체적 논의 필요)</div>
+    <div class="bar-track"><div class="bar-fill c1" style="width:25%">25%</div></div>
+    <div class="bar-value">13명</div>
+  </div>
+
+  <h3>Acrobat Studio 관심 기능</h3>
+  <table>
+    <tr><th>기능</th><th>응답 수</th><th>비율</th></tr>
+    <tr><td>여러 문서를 한 공간에 업로드 후 인사이트 얻기</td><td>32명</td><td>60%</td></tr>
+    <tr><td>Acrobat Assistant 요약 및 답변받기</td><td>31명</td><td>58%</td></tr>
+    <tr><td>Acrobat Studio Presentation 만들기</td><td>26명</td><td>49%</td></tr>
+  </table>
+
+  <h3>주요 개선 요청 (31명 작성)</h3>
+  <table>
+    <tr><th>요청 사항</th><th>빈도</th><th>권장 대응</th></tr>
+    <tr><td>웨비나 자료/링크 배포</td><td>높음</td><td>웨비나 후 자료 즉시 이메일 발송</td></tr>
+    <tr><td>실제 업무 활용 사례 추가</td><td>높음</td><td>다음 웨비나에 고객 사례 발표 포함</td></tr>
+    <tr><td>Q&A 시간 확대</td><td>중간</td><td>Q&A 시간 15분 → 25분으로 확대</td></tr>
+    <tr><td>발표 속도/분량 조절</td><td>중간</td><td>핵심 3가지로 집중, 속도 조절</td></tr>
+    <tr><td>녹화본/다시보기 제공</td><td>중간</td><td>녹화본 링크 공유 검토</td></tr>
+    <tr><td>도입 단계별 가이드</td><td>중간</td><td>도입 가이드 PDF 제작 및 배포</td></tr>
+  </table>
+</div>
+
+<!-- Section 3: Insights -->
+<div class="section">
+  <div class="section-num">Section 03</div>
+  <h2>인사이트 및 트렌드 분석</h2>
+
+  <div class="insight-box">
+    <div class="title">🔥 인사이트 1: Firefly = 최대 전환 기회</div>
+    <p>관심도 1위(62%)이나 실제 사용률은 39.6%에 불과합니다. <strong>약 20명이 "관심은 있지만 안 써봤다"</strong>는 상태입니다.</p>
+    <p><strong>→ 액션:</strong> Firefly 무료 체험 워크숍 또는 1:1 데모 제공 시 전환율 극대화 가능</p>
+  </div>
+
+  <div class="insight-box">
+    <div class="title">⚡ 인사이트 2: Google/ChatGPT에서 Adobe로 전환 유도</div>
+    <p>응답자의 66%가 Google Gemini, 64%가 ChatGPT를 사용 중입니다. 이들은 이미 <strong>AI에 대한 거부감이 없는 사용자</strong>입니다.</p>
+    <p><strong>→ 액션:</strong> "ChatGPT/Gemini와 Adobe Firefly의 차이" 비교 콘텐츠 제작. Adobe만의 강점(문서 보안, 출처 표시, 상업적 안전성) 강조</p>
+  </div>
+
+  <div class="insight-box">
+    <div class="title">📄 인사이트 3: Acrobat Studio = 킬러 기능</div>
+    <p>"여러 문서 통합 인사이트(60%)"와 "AI 요약(58%)"이 가장 높은 관심. 공공기관의 <strong>대량 문서 처리</strong> 니즈와 정확히 맞습니다.</p>
+    <p><strong>→ 액션:</strong> 공공기관 문서 업무 시나리오 중심 데모 자료 제작 (보고서 요약, 정책 문서 비교 분석 등)</p>
+  </div>
+
+  <div class="insight-box">
+    <div class="title">🎯 인사이트 4: 도입 검토 중 25% = 즉각 영업 기회</div>
+    <p>전체 응답자의 25%(13명)가 "도입 검토 중(구체적 논의 필요)"라고 답했습니다. 이 중 10명이 견적/상담을 희망합니다.</p>
+    <p><strong>→ 액션:</strong> 이번 주 내 개별 연락. 견적서 + 도입 가이드 발송</p>
+  </div>
+
+  <div class="insight-box">
+    <div class="title">📈 인사이트 5: 공공기관 AI 도입 트렌드 가속화</div>
+    <p>2025-2026년 디지털 전환 정책에 따라 공공기관의 AI 도입이 가속화되고 있습니다. 응답자의 <strong>26%가 이미 AI를 도입</strong>했고, <strong>72%가 관심/검토 단계</strong>에 있습니다. "도입 계획 없음"은 단 1명(2%)에 불과합니다.</p>
+    <p><strong>→ 시사점:</strong> 공공기관 AI 도입은 "할 것인가"가 아니라 "무엇을, 언제 도입하느냐"의 문제. Adobe가 선점해야 할 타이밍</p>
+  </div>
+</div>
+
+<!-- Section 4: 기존 고객 매칭 -->
+<div class="section">
+  <div class="section-num">Section 04</div>
+  <h2>기존 고객 매칭 및 업셀 전략</h2>
+
+  <p style="font-size:13px; color:#666; margin-bottom:20px;">설문 응답자 48개 기관 중 24개 기관이 기존 Adobe 고객으로 매칭되었습니다.<br>※ 기관명 표기 차이(약칭, 풀네임 등)를 고려하여 매칭하였으며, 일부 유사 매칭은 재확인이 필요합니다.</p>
+
+  <table>
+    <tr><th>설문 기관명</th><th>고객 DB 기관명</th><th>매칭</th><th>기존 수량</th><th>기존 ARR($)</th></tr>
+    <tr><td>광주광역시청소년삶디자인센터</td><td>광주광역시청소년삶디자인센터</td><td><span class="match-exact">완전일치</span></td><td>18</td><td>$13,424</td></tr>
+    <tr><td>시청자미디어재단</td><td>시청자미디어재단</td><td><span class="match-exact">완전일치</span></td><td>97</td><td>$72,343</td></tr>
+    <tr><td>한국원자력연구원</td><td>한국원자력연구원</td><td><span class="match-exact">완전일치</span></td><td>237</td><td>$64,882</td></tr>
+    <tr><td>한국화학연구원</td><td>한국화학연구원부설안전성평가연구소</td><td><span class="match-similar">유사일치</span></td><td>80</td><td>$20,827</td></tr>
+    <tr><td>서울특별시</td><td>서울특별시</td><td><span class="match-exact">완전일치</span></td><td>1,091</td><td>$659,667</td></tr>
+    <tr><td>식품안전정보원</td><td>식품안전정보원</td><td><span class="match-exact">완전일치</span></td><td>16</td><td>$5,733</td></tr>
+    <tr><td>대전교통공사</td><td>대전교통공사</td><td><span class="match-exact">완전일치</span></td><td>15</td><td>$12,245</td></tr>
+    <tr><td>어린이재단</td><td>어린이재단</td><td><span class="match-exact">완전일치</span></td><td>20</td><td>$7,626</td></tr>
+    <tr><td>성남문화재단</td><td>성남문화재단</td><td><span class="match-exact">완전일치</span></td><td>13</td><td>$9,695</td></tr>
+    <tr><td>포천도시공사</td><td>포천도시공사</td><td><span class="match-exact">완전일치</span></td><td>3</td><td>$2,238</td></tr>
+    <tr><td>국가수리과학연구소</td><td>국가수리과학연구소</td><td><span class="match-exact">완전일치</span></td><td>4</td><td>$2,984</td></tr>
+    <tr><td>서울시립교향악단</td><td>서울시립교향악단</td><td><span class="match-exact">완전일치</span></td><td>3</td><td>$1,380</td></tr>
+    <tr><td>한국어촌어항공단</td><td>한국어촌어항공단</td><td><span class="match-exact">완전일치</span></td><td>2</td><td>$1,877</td></tr>
+    <tr><td>국립부산과학관</td><td>국립부산과학관</td><td><span class="match-exact">완전일치</span></td><td>5</td><td>$3,729</td></tr>
+    <tr><td>남해군청</td><td>경상남도남해군</td><td><span class="match-similar">유사일치</span></td><td>4</td><td>$2,984</td></tr>
+    <tr><td>부산시설공단</td><td>부산시설공단</td><td><span class="match-exact">완전일치</span></td><td>2</td><td>$1,492</td></tr>
+    <tr><td>코레일</td><td>코레일네트웍스</td><td><span class="match-similar">유사(확인필요)</span></td><td>1</td><td>$746</td></tr>
+    <tr><td>교육부</td><td>교육부중앙교육원수원</td><td><span class="match-similar">유사(확인필요)</span></td><td>2</td><td>$634</td></tr>
+    <tr><td>광산구의회</td><td>광주광역시광산구의회사무국</td><td><span class="match-similar">유사일치</span></td><td>2</td><td>$1,492</td></tr>
+    <tr><td>국립수산과학원</td><td>국립수산과학원</td><td><span class="match-exact">완전일치</span></td><td>1</td><td>$746</td></tr>
+    <tr><td>유성구청</td><td>대전광역시유성구</td><td><span class="match-similar">유사일치</span></td><td>6</td><td>$3,617</td></tr>
+    <tr><td>은평구청</td><td>서울특별시은평구의회</td><td><span class="match-similar">유사(확인필요)</span></td><td>1</td><td>$746</td></tr>
+    <tr><td>창원시청</td><td>창원시설공단</td><td><span class="match-similar">유사(확인필요)</span></td><td>1</td><td>$746</td></tr>
+    <tr><td>금천구시설관리공단</td><td>금천구시설관리공단</td><td><span class="match-exact">완전일치</span></td><td>2</td><td>$1,492</td></tr>
+  </table>
+
+  <h3>🟢 기존 고객 업셀 기회 (Top Priority)</h3>
+
+  <div class="pipeline-card upsell">
+    <div class="org">식품안전정보원 (기존 16 Seat / $5,733)</div>
+    <div class="detail">
+      👤 원소진 연구원 — 도입 검토 중, <strong>견적/도입 상담 + 방문 상담 요청</strong><br>
+      👤 홍정민 연구원 — 도입 검토 중<br>
+      📦 관심제품: Creative Cloud Pro 모든 앱, Firefly, CC Pro Plus
+    </div>
+    <div class="action">→ 방문 상담 최우선 진행. CC Pro 업그레이드 + Firefly 추가 도입 제안</div>
+  </div>
+
+  <div class="pipeline-card upsell">
+    <div class="org">시청자미디어재단 (기존 97 Seat / $72,343)</div>
+    <div class="detail">
+      👤 이대훈 책임 — 도입 검토 중, 추가 웨비나 희망<br>
+      📦 관심제품: Adobe Firefly
+    </div>
+    <div class="action">→ 대형 고객. Firefly 추가 도입 시 ARR 대폭 증가 기회. 맞춤 웨비나 제안</div>
+  </div>
+
+  <div class="pipeline-card upsell">
+    <div class="org">국립부산과학관 (기존 5 Seat / $3,729)</div>
+    <div class="detail">
+      👤 손화수 주임 — 도입 검토 중, 견적/도입 상담 + 추가 웨비나 희망<br>
+      👤 최형빈 사원 — 정보 탐색 중, 견적 상담 희망<br>
+      📦 관심제품: Adobe Firefly, Creative Cloud Pro 모든 앱
+    </div>
+    <div class="action">→ 2명이 모두 견적 상담 희망. Seat 확대 + CC Pro 업그레이드 동시 제안</div>
+  </div>
+
+  <div class="pipeline-card upsell">
+    <div class="org">코레일 (기존 1 Seat / $746)</div>
+    <div class="detail">
+      👤 박기차 부장 — 도입 검토 중, 견적 상담 희망<br>
+      📦 관심제품: Adobe Firefly
+    </div>
+    <div class="action">→ 부장급 의사결정자. 대규모 확대 가능성. 1 Seat에서 부서 단위 도입 제안</div>
+  </div>
+
+  <div class="pipeline-card upsell">
+    <div class="org">남해군청 (기존 4 Seat / $2,984)</div>
+    <div class="detail">
+      👤 김리아 — 이미 AI 활용 중, 견적 상담 희망<br>
+      📦 관심제품: CC Pro 모든 앱, Firefly, Photoshop, Premiere Pro
+    </div>
+    <div class="action">→ 다양한 제품에 관심. CC Pro 풀패키지 업그레이드 제안</div>
+  </div>
+
+  <div class="pipeline-card upsell">
+    <div class="org">어린이재단 (기존 20 Seat / $7,626)</div>
+    <div class="detail">
+      👤 정하나 과장 — 도입 검토 중, 추가 웨비나 희망<br>
+      📦 관심제품: Adobe Firefly
+    </div>
+    <div class="action">→ Firefly 추가 도입. 기존 20 Seat에 AI 기능 번들 제안</div>
+  </div>
+</div>
+
+<!-- Section 5: 신규 리드 Pipeline -->
+<div class="section">
+  <div class="section-num">Section 05</div>
+  <h2>신규 리드 Pipeline 및 마케팅 전략</h2>
+
+  <p style="font-size:13px; color:#666; margin-bottom:20px;">기존 고객 DB에 매칭되지 않은 24개 기관을 Hot / Warm / Cold로 분류했습니다.</p>
+
+  <h3>🔴 Hot Lead — 즉각 팔로업 (8개 기관)</h3>
+
+  <div class="pipeline-card hot">
+    <div class="org">성우하이텍</div>
+    <div class="detail">👤 박은지 주임 | 도입 검토 중 (구체적 논의 필요) | 견적 + 교육 희망<br>📦 관심: Creative Cloud Pro 모든 앱</div>
+    <div class="action">→ 1주 내 견적 발송 + CC Pro 데모 일정 잡기</div>
+  </div>
+
+  <div class="pipeline-card hot">
+    <div class="org">대농</div>
+    <div class="detail">👤 안상영 대리 | 정보 탐색 단계 | 견적 + 교육 희망<br>📦 관심: Adobe Firefly</div>
+    <div class="action">→ Firefly 데모 + 견적 발송</div>
+  </div>
+
+  <div class="pipeline-card hot">
+    <div class="org">금오기전</div>
+    <div class="detail">👤 박희영 주임 | 정보 탐색 단계 | 견적 상담 희망<br>📦 관심: Premiere Pro</div>
+    <div class="action">→ Premiere Pro 견적 발송. 영상 제작 니즈 파악</div>
+  </div>
+
+  <div class="pipeline-card hot">
+    <div class="org">고신</div>
+    <div class="detail">👤 박성구 사원 | 도입 검토 중 | 견적 상담 희망<br>📦 관심: Acrobat Studio</div>
+    <div class="action">→ Acrobat Studio 견적 + 문서 업무 효율화 사례 발송</div>
+  </div>
+
+  <div class="pipeline-card hot">
+    <div class="org">철마주식회사</div>
+    <div class="detail">👤 최형은 사원 | 정보 탐색 단계 | 견적 상담 희망<br>📦 관심: Illustrator</div>
+    <div class="action">→ Illustrator 견적 발송. 디자인 업무 니즈 확인</div>
+  </div>
+
+  <div class="pipeline-card hot">
+    <div class="org">신신기계</div>
+    <div class="detail">👤 김정숙 대리 | 도입 검토 중 | 추가 교육 희망<br>📦 관심: Photoshop</div>
+    <div class="action">→ Photoshop 견적 + 다음 웨비나 VIP 초대</div>
+  </div>
+
+  <div class="pipeline-card hot">
+    <div class="org">대전연구원</div>
+    <div class="detail">👤 김수진 계장 | 도입 검토 중<br>📦 관심: Adobe Firefly</div>
+    <div class="action">→ 공공 연구기관 특화 Firefly 활용 사례 발송</div>
+  </div>
+
+  <div class="pipeline-card hot">
+    <div class="org">울산시청</div>
+    <div class="detail">👤 정혜영 주무관 | 도입 검토 중<br>📦 관심: Adobe Firefly</div>
+    <div class="action">→ 지자체 도입 사례 + 견적 발송. 부서 확대 가능성 탐색</div>
+  </div>
+
+  <h3>🟡 Warm Lead — 육성 필요 (13개 기관)</h3>
+
+  <table>
+    <tr><th>기관명</th><th>담당자</th><th>직급</th><th>AI 도입 현황</th><th>관심 제품</th><th>권장 액션</th></tr>
+    <tr><td>주성엔지니어링</td><td>최성태</td><td>팀장</td><td>정보 탐색</td><td>Firefly</td><td>뉴스레터 등록 + 다음 웨비나 초대</td></tr>
+    <tr><td>한국벤처투자</td><td>김세훈</td><td>대리</td><td>정보 탐색</td><td>Firefly</td><td>공공기관 활용 사례 발송</td></tr>
+    <tr><td>한국소방시설협회</td><td>오재원</td><td>과장</td><td>정보 탐색</td><td>Photoshop</td><td>맞춤 자료 발송</td></tr>
+    <tr><td>대전평생교육진흥원</td><td>전지은</td><td>5급</td><td>정보 탐색</td><td>Firefly</td><td>교육기관 활용 사례 발송</td></tr>
+    <tr><td>한전KPS</td><td>박신영</td><td>주임</td><td>정보 탐색</td><td>CC Pro</td><td>공기업 도입 사례 발송</td></tr>
+    <tr><td>소방산업공제조합</td><td>강석만</td><td>실장</td><td>정보 탐색</td><td>Firefly</td><td>의사결정자급. VIP 초대</td></tr>
+    <tr><td>삼성꿈장학재단</td><td>김영훈</td><td>차장</td><td>정보 탐색</td><td>Firefly</td><td>재단 맞춤 활용 사례 발송</td></tr>
+    <tr><td>한국골재산업연구원</td><td>이광형</td><td>팀장</td><td>정보 탐색</td><td>Firefly</td><td>연구기관 활용 사례 발송</td></tr>
+    <tr><td>중앙교육연수원</td><td>신주연</td><td>공무직</td><td>정보 탐색</td><td>Firefly</td><td>교육부 연계 사례 발송</td></tr>
+    <tr><td>양주도시공사</td><td>오도현</td><td>사원</td><td>활용 중</td><td>CC Pro</td><td>현재 사용 도구 확인 후 제안</td></tr>
+    <tr><td>DK</td><td>박서영</td><td>주임</td><td>정보 탐색</td><td>Firefly, PS</td><td>일반 자료 발송</td></tr>
+    <tr><td>DB</td><td>오준배</td><td>대리</td><td>정보 탐색</td><td>Firefly</td><td>일반 자료 발송</td></tr>
+    <tr><td>함양연꽃의집</td><td>박세일</td><td>팀원</td><td>정보 탐색</td><td>Firefly</td><td>일반 자료 발송</td></tr>
+  </table>
+
+  <h3>⚫ Cold — 장기 육성 (3개 기관)</h3>
+  <table>
+    <tr><th>기관명</th><th>담당자</th><th>비고</th></tr>
+    <tr><td>중랑양원미디어센터</td><td>허준수</td><td>활용 중이나 추가 안내 불필요</td></tr>
+    <tr><td>원주시청</td><td>한송아</td><td>활용 중이나 추가 안내 불필요</td></tr>
+    <tr><td>은평뉴타운미디어라이브러리센터</td><td>김원탁</td><td>활용 중이나 추가 안내 불필요</td></tr>
+  </table>
+</div>
+
+<!-- Section 6: Pipeline Forecast -->
+<div class="section">
+  <div class="section-num">Section 06</div>
+  <h2>Pipeline Forecast</h2>
+
+  <h3>신규 리드 예상 Pipeline</h3>
+  <table>
+    <tr><th>구분</th><th>기관 수</th><th>예상 전환율</th><th>예상 Seat (평균 5석)</th><th>예상 ARR ($)</th></tr>
+    <tr><td><span class="tag tag-red">🔴 Hot Lead</span></td><td>8</td><td>30~40%</td><td>12~16석</td><td>$8,952~$11,936</td></tr>
+    <tr><td><span class="tag tag-yellow">🟡 Warm Lead</span></td><td>13</td><td>10~15%</td><td>7~10석</td><td>$5,222~$7,460</td></tr>
+    <tr><td><span class="tag tag-gray">⚫ Cold</span></td><td>3</td><td>3~5%</td><td>0~1석</td><td>$0~$746</td></tr>
+    <tr style="font-weight:700; background:#f8f9fa;"><td>합계</td><td>24</td><td>-</td><td>19~27석</td><td><strong>$14,174~$20,142</strong></td></tr>
+  </table>
+  <p style="font-size:11px; color:#999;">※ 예상 전환율은 공공기관 웨비나 리드 기준 일반적 전환율 적용. 평균 Seat 수 5석, CCTC 기준 $746/seat 적용</p>
+
+  <h3>기존 고객 업셀 예상 Pipeline</h3>
+  <table>
+    <tr><th>기관명</th><th>현재 ARR</th><th>업셀 기회</th><th>예상 추가 ARR</th></tr>
+    <tr><td>시청자미디어재단</td><td>$72,343</td><td>Firefly 추가, CC Pro 업그레이드</td><td>$5,000~$15,000</td></tr>
+    <tr><td>식품안전정보원</td><td>$5,733</td><td>CC Pro 풀패키지, 방문 상담 요청</td><td>$3,000~$8,000</td></tr>
+    <tr><td>국립부산과학관</td><td>$3,729</td><td>Seat 확대 + CC Pro 업그레이드</td><td>$2,000~$5,000</td></tr>
+    <tr><td>코레일</td><td>$746</td><td>1석→부서 단위. 부장급 의사결정자</td><td>$5,000~$20,000</td></tr>
+    <tr><td>남해군청</td><td>$2,984</td><td>CC Pro 풀패키지 업그레이드</td><td>$1,000~$3,000</td></tr>
+    <tr><td>어린이재단</td><td>$7,626</td><td>Firefly 추가 번들</td><td>$2,000~$5,000</td></tr>
+    <tr style="font-weight:700; background:#f8f9fa;"><td>합계</td><td>$93,161</td><td>-</td><td><strong>$18,000~$56,000</strong></td></tr>
+  </table>
+
+  <h3>총 Pipeline Forecast</h3>
+  <div class="stat-grid" style="grid-template-columns: repeat(3, 1fr);">
+    <div class="stat-card">
+      <div class="number" style="font-size:24px;">$14K~$20K</div>
+      <div class="label">신규 리드 예상 ARR</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" style="font-size:24px;">$18K~$56K</div>
+      <div class="label">기존 고객 업셀 ARR</div>
+    </div>
+    <div class="stat-card accent">
+      <div class="number" style="font-size:24px;">$32K~$76K</div>
+      <div class="label">총 예상 Pipeline</div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 7: 마케팅 전략 -->
+<div class="section">
+  <div class="section-num">Section 07</div>
+  <h2>권장 마케팅 액션 플랜</h2>
+
+  <h3>즉시 실행 (이번 주)</h3>
+  <table>
+    <tr><th>우선순위</th><th>액션</th><th>대상</th><th>기대 효과</th></tr>
+    <tr><td><span class="tag tag-red">P1</span></td><td>견적/상담 희망자 개별 연락</td><td>Hot Lead 8개 기관 + 기존고객 업셀 6개 기관</td><td>즉각 전환 기회</td></tr>
+    <tr><td><span class="tag tag-red">P1</span></td><td>식품안전정보원 방문 상담 일정 잡기</td><td>방문 상담 요청한 유일 기관</td><td>CC Pro 업그레이드</td></tr>
+    <tr><td><span class="tag tag-red">P1</span></td><td>웨비나 자료/녹화본 링크 전체 발송</td><td>전체 53명</td><td>engagement 유지</td></tr>
+  </table>
+
+  <h3>1~2주 내 실행</h3>
+  <table>
+    <tr><th>우선순위</th><th>액션</th><th>대상</th><th>기대 효과</th></tr>
+    <tr><td><span class="tag tag-yellow">P2</span></td><td>Firefly 체험 워크숍 기획</td><td>미사용자 32명</td><td>체험 → 전환 유도</td></tr>
+    <tr><td><span class="tag tag-yellow">P2</span></td><td>"ChatGPT vs Adobe Firefly" 비교 콘텐츠 제작</td><td>전체 + 신규 리드</td><td>경쟁 AI 전환 유도</td></tr>
+    <tr><td><span class="tag tag-yellow">P2</span></td><td>공공기관 활용 사례 PDF 제작</td><td>Warm Lead 13개 기관</td><td>리드 육성</td></tr>
+  </table>
+
+  <h3>월간 실행</h3>
+  <table>
+    <tr><th>우선순위</th><th>액션</th><th>대상</th><th>기대 효과</th></tr>
+    <tr><td><span class="tag tag-blue">P3</span></td><td>월간 뉴스레터 (AI 트렌드 + Adobe 소식)</td><td>전체 리드 DB</td><td>장기 육성</td></tr>
+    <tr><td><span class="tag tag-blue">P3</span></td><td>다음 웨비나 기획 (실사례 중심, Q&A 확대)</td><td>교육 희망 19명 우선 초대</td><td>재참여 유도</td></tr>
+    <tr><td><span class="tag tag-blue">P3</span></td><td>도입 단계별 가이드 PDF 제작</td><td>도입 검토 중 13명</td><td>구매 결정 촉진</td></tr>
+  </table>
+</div>
+
+<div class="footer">
+  <p>📊 본 보고서는 설문 Raw Data(53명) × 기존 고객 구매 내역(1,483개 기관) Cross 분석을 기반으로 작성되었습니다.</p>
+  <p>🔒 CONFIDENTIAL — 내부 사용 목적에 한함 | Generated by Claude AI for SCK Corp</p>
+</div>
+
+</div>
+</body>
+</html>
